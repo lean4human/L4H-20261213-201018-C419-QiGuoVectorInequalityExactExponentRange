@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is included by the non-strict comparison with zero, while all negative exponents are excluded through the limit in the paper.",
+      "clause": "exponent-classification",
+      "conclusion": "Uniform validity implies nonnegativity, and nonnegativity implies uniform validity. The two implications establish the exact range requested on page four.",
+      "definitions": "The notation for the largest range describes the set of exponents with uniform validity. A pointwise equivalence with nonnegativity identifies that set exactly.",
+      "dependencies": "Remark 4.1 establishes sufficiency via Theorem 4.1. Equation 3.2 of Theorem 3.1 gives the limiting input for the necessity argument.",
+      "hypotheses": "The only restrictions on the universally quantified input data are positive integer length, strictly positive real parameter and strictly positive real weights.",
+      "nonvacuity": "All-one vectors at parameter one provide admissible inputs at every positive length, including the family used to test necessity.",
+      "quantifiers": "The outer quantifier ranges over every real exponent. Inside the equivalence, validity is tested uniformly over lengths, parameters and vectors satisfying the premises.",
+      "scope_and_credit": "This classifies precisely the first independently stated question on page four. Feng Qi and Bai-Ni Guo are the proposers and authors of the source results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one is allowed, giving equality for the only component. A parameter arbitrarily close to zero is allowed so long as it is positive.",
+      "clause": "length-and-parameter",
+      "conclusion": "Both constraints sit inside the uniform validity condition, so an admissible failure at one length and parameter rules out the exponent.",
+      "definitions": "A natural number greater than zero implements the positive integer length. The real parameter appears identically at every occurrence of the exponential.",
+      "dependencies": "Lean uses the natural number order for length and the real order for the parameter, with Mathlib providing both domains.",
+      "hypotheses": "The length excludes zero and the real parameter excludes zero and negative values, exactly as in the finite sums and the explicit restriction on page four.",
+      "nonvacuity": "The natural number one and real parameter one satisfy both restrictions. The parameter can also be kept at one while the length increases.",
+      "quantifiers": "For each exponent, the inequality is required at every natural length greater than zero and every strictly positive real parameter.",
+      "scope_and_credit": "These are the length and parameter of the vector sum in the first question of the Qi and Guo preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights are excluded and a singleton positive vector is included. The vector premise requires neither an upper bound on the weights nor a normalized total.",
+      "clause": "positive-weights",
+      "conclusion": "The inequality is tested for every weight vector satisfying this condition, so the source permits arbitrary positive values at each index.",
+      "definitions": "The finite type of size equal to the length indexes all vector entries. Its zero-based positions correspond in order to the paper’s indices starting at one.",
+      "dependencies": "Mathlib supplies finite index types and sums. The positive weights and the positive length give the positive aggregate used in the exponential expression.",
+      "hypotheses": "The premise requires each weight to be strictly positive. With a positive length, summing these weights also yields a strictly positive total.",
+      "nonvacuity": "The constant real weight one defines a strictly positive vector on every finite index type of positive size.",
+      "quantifiers": "For each admissible length and parameter, the target considers every real weight vector having a strictly positive entry at each finite index.",
+      "scope_and_credit": "The componentwise positivity and finite vector are those stated in Feng Qi and Bai-Ni Guo’s equation 1.12 and its accompanying question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the vector has one term the total and entry coincide, making the two sides equal. Exponent zero keeps the power well defined because all bases are positive.",
+      "clause": "vector-inequality",
+      "conclusion": "The sum of the individual fractions is bounded above by the fraction at the total. Swapping sides in the display preserves exactly this comparison.",
+      "definitions": "The local total is the sum of all weights. Each summand uses a real power in the numerator and the exponential of the parameter divided by the weight, minus one, in the denominator.",
+      "dependencies": "Mathlib provides the finite sum, real power and exponential. The frozen proposition spells out the fraction at the total and the fraction at each entry.",
+      "hypotheses": "The parameter and every weight are positive, and the total is positive. Hence the exponential arguments and the denominators at individual weights and at the total are positive.",
+      "nonvacuity": "For instance two weights equal to one and parameter one make both sides well defined with a strictly positive aggregate and denominator.",
+      "quantifiers": "Once the exponent, positive length, positive parameter and positive weight vector are chosen, both sums range over each index exactly once.",
+      "scope_and_credit": "The comparison is equation 1.12 on page four of the Qi and Guo preprint and is the one referred to in the first sentence of Remark 4.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9b7b74bb03f97748f7fab1eb7d13bd40528a043c6614c2818bde215617be2613",
+  "repository": "lean4human/L4H-20261213-201018-C419-QiGuoVectorInequalityExactExponentRange",
+  "reviewer_operation": "site-review-Ff86DZ8wHO2txtgI6Ul6ROsZ9R146djchvk21vBUx5o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original vector question is stated independently in equation 1.12 of the January 2020 preprint. Remark 4.1 gives the inequality at every nonnegative exponent using Theorem 4.1. Theorem 3.1 part four, equation 3.2, gives a limit of zero at infinity for each negative exponent. With parameter one and all weights one, division by the positive vector length gives the lower bound by the value of the same auxiliary function at one. That constant is strictly positive while the values at positive integer lengths tend to zero. Together these statements cover the complete first question, with the original authors credited for the question and the source results.",
+  "source_digest": "67d48f93b912dcdee4d73dcf228e73ed8d3372a9159eaa5b317bf81e4482bae0",
+  "target_id": "proposition"
+}
