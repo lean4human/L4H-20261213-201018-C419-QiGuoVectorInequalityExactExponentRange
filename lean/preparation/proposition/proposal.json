@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that the largest range of real exponents $\\alpha$ for which the following inequality holds for every admissible length, vector and parameter is $[0,\\infty)$.",
+      "id": "exponent-classification",
+      "lean_fragment": "∀ α : ℝ,\n  (∀ (n : ℕ), 0 < n →\n    ∀ (x : ℝ), 0 < x →\n    ∀ (weights : Fin n → ℝ), (∀ k : Fin n, 0 < weights k) →\n      let total : ℝ := Finset.sum Finset.univ weights\n      Finset.sum Finset.univ\n          (fun k : Fin n => Real.rpow (weights k) α / (Real.exp (x / weights k) - 1)) ≤\n        Real.rpow total α / (Real.exp (x / total) - 1)) ↔\n    0 ≤ α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The length $n\\ge 1$ is an integer, $x>0$ is real",
+      "id": "length-and-parameter",
+      "lean_fragment": "∀ (n : ℕ), 0 < n →\n    ∀ (x : ℝ), 0 < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\lambda_1,\\ldots,\\lambda_n$ are positive real numbers.",
+      "id": "positive-weights",
+      "lean_fragment": "∀ (weights : Fin n → ℝ), (∀ k : Fin n, 0 < weights k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\frac{\\left(\\sum_{k=1}^{n}\\lambda_k\\right)^{\\alpha}}{\\exp\\left(x/\\sum_{k=1}^{n}\\lambda_k\\right)-1}\n\\ge \\sum_{k=1}^{n}\\frac{\\lambda_k^{\\alpha}}{\\exp(x/\\lambda_k)-1}.\n$$",
+      "id": "vector-inequality",
+      "lean_fragment": "let total : ℝ := Finset.sum Finset.univ weights\n      Finset.sum Finset.univ\n          (fun k : Fin n => Real.rpow (weights k) α / (Real.exp (x / weights k) - 1)) ≤\n        Real.rpow total α / (Real.exp (x / total) - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-fb2846f2b3e339d20919a1b739158444d3c43b8b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target characterizes every real exponent. The inequality holds for all admissible lengths, positive vectors and positive parameters precisely when the exponent is nonnegative.",
+      "credit": "Feng Qi and Bai-Ni Guo asked the vector question in the first section. Their remark establishes the admissibility of nonnegative exponents, and their negative exponent limit excludes every negative exponent.",
+      "motivation": "The comparison asks when the exponential expression at the total weight dominates the sum of the expressions at individual weights, uniformly over the positive data.",
+      "statement": "Show that the largest range of real exponents $\\alpha$ for which the following inequality holds for every admissible length, vector and parameter is $[0,\\infty)$.\n\n$$\n\\frac{\\left(\\sum_{k=1}^{n}\\lambda_k\\right)^{\\alpha}}{\\exp\\left(x/\\sum_{k=1}^{n}\\lambda_k\\right)-1}\n\\ge \\sum_{k=1}^{n}\\frac{\\lambda_k^{\\alpha}}{\\exp(x/\\lambda_k)-1}.\n$$",
+      "title": "Exact Exponent Range of the Qi–Guo Vector Inequality"
+    },
+    "zh": {
+      "contribution": "Lean 目标刻画全部实指数。向量不等式对任意合格长度、正向量和正实参数成立，当且仅当指数非负。",
+      "credit": "Feng Qi 和 Bai-Ni Guo 提出这个向量问题。他们的注记给出非负指数的充分性，同篇论文中的负指数极限可逐一排除所有负指数。",
+      "motivation": "原文比较在总权重处与在各分量处计算的指数函数分式，询问哪些指数可使该比较对所有合格数据成立。",
+      "statement": "证明使下列不等式对每个满足假设的长度、向量和参数都成立的实指数 $\\alpha$ 的最大范围恰为 $[0,\\infty)$。\n\n$$\n\\frac{\\left(\\sum_{k=1}^{n}\\lambda_k\\right)^{\\alpha}}{\\exp\\left(x/\\sum_{k=1}^{n}\\lambda_k\\right)-1}\n\\ge \\sum_{k=1}^{n}\\frac{\\lambda_k^{\\alpha}}{\\exp(x/\\lambda_k)-1}.\n$$",
+      "title": "Qi–Guo 向量不等式的精确指数范围"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-201018-C419-QiGuoVectorInequalityExactExponentRange",
+  "review_scope": {
+    "boundary_cases": "Exponent zero belongs to the claimed range. Length one gives equality for any exponent at that length. The full classification tests all positive lengths and uses unbounded lengths to exclude negative exponents.",
+    "correspondence": {
+      "conclusion": "The equivalence proves sufficiency for every nonnegative exponent and proves that uniform validity forces nonnegativity. These two directions identify the closed left endpoint at zero.",
+      "correspondence": "The displayed aggregate expression is on the left of a greater-than-or-equal comparison. Lean puts the sum of the individual expressions on the left of the equivalent less-than-or-equal comparison.",
+      "definitions": "A finite vector is a real-valued function on its finite index type. Its total is the sum of all weights, and each summand is a real power divided by the exponential of the positive parameter over its weight, less one.",
+      "hypotheses": "The source has a positive integer length, a strictly positive real parameter and a strictly positive real weight at every index. The Lean quantifiers and premises preserve each restriction.",
+      "reviewer": "site-review-Ff86DZ8wHO2txtgI6Ul6ROsZ9R146djchvk21vBUx5o",
+      "scope": "The first question treats vectors and a single exponent. Page four separately asks for a matrix parameter region and for the convexity range of a real function.",
+      "source_statement": "The first question on page four of the January 2020 preprint asks for the largest real exponent range for the vector inequality in the first section."
+    },
+    "dependencies": "The frozen file only imports Mathlib for finite sums and real operations. The paper supplies the sufficient range and the limiting estimate for necessity. The fixed matrix classification is related formal work.",
+    "domains": "The exponent and parameter are real, the length is a natural number greater than zero, and each index carries a positive real weight. Consequently the total and the relevant exponential denominators are positive.",
+    "nonvacuity": "For each positive length there is an admissible vector with all weights equal to one and real parameter one. In particular the quantified class is populated at arbitrarily large lengths.",
+    "preparer": "site-publication-fb2846f2b3e339d20919a1b739158444d3c43b8b",
+    "reviewer": "site-review-Ff86DZ8wHO2txtgI6Ul6ROsZ9R146djchvk21vBUx5o",
+    "source_sha256": "67d48f93b912dcdee4d73dcf228e73ed8d3372a9159eaa5b317bf81e4482bae0",
+    "target_digest": "d482c37d869ba24da7ea3d11903f173ba2f138a74ed3e83c7a1c1dadbc2b2987"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Feng Qi",
+      "Bai-Ni Guo"
+    ],
+    "locator": "arXiv:2001.02175v1, Section 1, page 4, equation (1.12). The two directions follow from Remark 4.1 and Theorem 3.1(4), respectively.",
+    "path": "README.md",
+    "prior_credit": "Feng Qi and Bai-Ni Guo posed the question and proved the results that give the exact range. Remark 4.1 gives sufficiency. The limit in Theorem 3.1(4) excludes each negative exponent by taking all vector entries and the positive parameter equal to one and increasing the length.",
+    "revision": "fb2846f2b3e339d20919a1b739158444d3c43b8b",
+    "sha256": "67d48f93b912dcdee4d73dcf228e73ed8d3372a9159eaa5b317bf81e4482bae0"
+  },
+  "source_digest": "67d48f93b912dcdee4d73dcf228e73ed8d3372a9159eaa5b317bf81e4482bae0",
+  "sources": {
+    "README.md": {
+      "sha256": "67d48f93b912dcdee4d73dcf228e73ed8d3372a9159eaa5b317bf81e4482bae0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ α : ℝ,\n  (∀ (n : ℕ), 0 < n →\n    ∀ (x : ℝ), 0 < x →\n    ∀ (weights : Fin n → ℝ), (∀ k : Fin n, 0 < weights k) →\n      let total : ℝ := Finset.sum Finset.univ weights\n      Finset.sum Finset.univ\n          (fun k : Fin n => Real.rpow (weights k) α / (Real.exp (x / weights k) - 1)) ≤\n        Real.rpow total α / (Real.exp (x / total) - 1)) ↔\n    0 ≤ α\n)\n",
+    "state": "preparing",
+    "target_digest": "d482c37d869ba24da7ea3d11903f173ba2f138a74ed3e83c7a1c1dadbc2b2987"
+  },
+  "target_id": "proposition"
+}
