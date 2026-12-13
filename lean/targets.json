@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-201018-C419-QiGuoVectorInequalityExactExponentRange",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "d482c37d869ba24da7ea3d11903f173ba2f138a74ed3e83c7a1c1dadbc2b2987",
+      "source": {
+        "revision": "fb2846f2b3e339d20919a1b739158444d3c43b8b",
+        "path": "README.md",
+        "sha256": "67d48f93b912dcdee4d73dcf228e73ed8d3372a9159eaa5b317bf81e4482bae0",
+        "authors": [
+          "Feng Qi",
+          "Bai-Ni Guo"
+        ],
+        "locator": "arXiv:2001.02175v1, Section 1, page 4, equation (1.12). The two directions follow from Remark 4.1 and Theorem 3.1(4), respectively.",
+        "prior_credit": "Feng Qi and Bai-Ni Guo posed the question and proved the results that give the exact range. Remark 4.1 gives sufficiency. The limit in Theorem 3.1(4) excludes each negative exponent by taking all vector entries and the positive parameter equal to one and increasing the length."
+      },
+      "reading": {
+        "en": {
+          "statement": "Show that the largest range of real exponents $\\alpha$ for which the following inequality holds for every admissible length, vector and parameter is $[0,\\infty)$.\n\n$$\n\\frac{\\left(\\sum_{k=1}^{n}\\lambda_k\\right)^{\\alpha}}{\\exp\\left(x/\\sum_{k=1}^{n}\\lambda_k\\right)-1}\n\\ge \\sum_{k=1}^{n}\\frac{\\lambda_k^{\\alpha}}{\\exp(x/\\lambda_k)-1}.\n$$",
+          "title": "Exact Exponent Range of the Qi–Guo Vector Inequality",
+          "value": "Formalizes exactly when the exponential summand at the total mass dominates the sum of the summands at the individual masses, uniformly in the length and positive parameter."
+        },
+        "zh": {
+          "statement": "证明使下列不等式对每个满足假设的长度、向量和参数都成立的实指数 $\\alpha$ 的最大范围恰为 $[0,\\infty)$。\n\n$$\n\\frac{\\left(\\sum_{k=1}^{n}\\lambda_k\\right)^{\\alpha}}{\\exp\\left(x/\\sum_{k=1}^{n}\\lambda_k\\right)-1}\n\\ge \\sum_{k=1}^{n}\\frac{\\lambda_k^{\\alpha}}{\\exp(x/\\lambda_k)-1}.\n$$",
+          "title": "Qi–Guo 向量不等式的精确指数范围",
+          "value": "精确形式化在所有正长度和正参数下，总质量处的指数函数项何时至少等于各分量处的函数项之和。"
+        }
+      }
+    }
+  }
 }
